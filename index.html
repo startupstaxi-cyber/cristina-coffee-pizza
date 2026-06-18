@@ -320,6 +320,36 @@
       text-align: center;
     }
 
+
+
+    .video-card {
+      display: grid;
+      grid-template-columns: minmax(240px, 360px) 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: clamp(18px, 3vw, 30px);
+      border-radius: var(--radius-xl);
+      background: rgba(255,250,240,.9);
+      border: 1px solid rgba(36,23,17,.10);
+      box-shadow: var(--shadow);
+    }
+
+    .video-card video {
+      width: 100%;
+      max-height: 640px;
+      border-radius: 26px;
+      background: #111;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .video-card p {
+      margin: 0;
+      color: rgba(36,23,17,.76);
+      font: 800 clamp(22px, 3vw, 38px)/1.18 ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
     @media (max-width: 900px) {
       .hero,
       .closing { grid-template-columns: 1fr; min-height: unset; }
@@ -327,7 +357,8 @@
       .photo-wrap { order: -1; }
       .photo-card { transform: none; }
       .float-note { left: 12px; bottom: -16px; transform: rotate(-2deg); }
-      .story-grid { grid-template-columns: 1fr; }
+      .story-grid,
+      .video-card { grid-template-columns: 1fr; }
       .nav { align-items: flex-start; gap: 16px; }
     }
 
@@ -398,6 +429,18 @@
           <h3>Sunny company</h3>
           <p>The terrace, the light, the colorful tiles, and Cristina there — a memory worth keeping.</p>
         </article>
+      </div>
+    </section>
+
+
+    <section class="video-section" aria-labelledby="video-title">
+      <h2 id="video-title">And now, a tiny video memory.</h2>
+      <div class="video-card">
+        <video controls playsinline preload="metadata" poster="assets/cafe-with-cristina.jpg">
+          <source src="assets/cristina-coffee-pizza-video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <p>A short vertical tribute: coffee, pizza, Cristina, and dangerously wholesome vibes.</p>
       </div>
     </section>
 
