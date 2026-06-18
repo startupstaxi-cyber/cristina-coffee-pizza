@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coffee & Pizza with Cristina</title>
+  <meta name="description" content="A small sunny page about a nice time with Cristina — coffee, pizza, conversation, and a warm café moment." />
+  <meta property="og:title" content="Coffee & Pizza with Cristina" />
+  <meta property="og:description" content="A little page for a sunny café memory: coffee, pizza, and good company with Cristina." />
+  <meta property="og:image" content="assets/cafe-with-cristina.jpg" />
+  <style>
+    :root {
+      --cream: #fff5df;
+      --paper: #fffaf0;
+      --espresso: #241711;
+      --coffee: #6f4326;
+      --terracotta: #cf6643;
+      --marigold: #f7b941;
+      --olive: #6f8a3e;
+      --tile-blue: #265f9d;
+      --sky: #d9eef7;
+      --shadow: 0 24px 80px rgba(46, 28, 15, .18);
+      --soft-shadow: 0 14px 35px rgba(47, 31, 16, .12);
+      --radius-xl: 34px;
+      --radius-lg: 22px;
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      color: var(--espresso);
+      background: var(--cream);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 9% 18%, rgba(247,185,65,.25), transparent 26rem),
+        radial-gradient(circle at 86% 16%, rgba(38,95,157,.16), transparent 24rem),
+        linear-gradient(135deg, #fff6df 0%, #fffaf0 48%, #edf8ed 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(30deg, rgba(38,95,157,.25) 12%, transparent 12.5%, transparent 87%, rgba(38,95,157,.25) 87.5%, rgba(38,95,157,.25)),
+        linear-gradient(150deg, rgba(207,102,67,.2) 12%, transparent 12.5%, transparent 87%, rgba(207,102,67,.2) 87.5%, rgba(207,102,67,.2));
+      background-size: 42px 72px;
+      mix-blend-mode: multiply;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: rgba(36,23,17,.72);
+      letter-spacing: .02em;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--coffee);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 40deg, var(--tile-blue), var(--marigold), var(--terracotta), var(--olive), var(--tile-blue));
+      box-shadow: inset 0 0 0 5px var(--paper), var(--soft-shadow);
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(111,67,38,.25);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+      gap: clamp(24px, 5vw, 72px);
+      align-items: center;
+      min-height: calc(100vh - 70px);
+      padding: 34px 0 72px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 13px;
+      border: 1px solid rgba(111,67,38,.16);
+      border-radius: 999px;
+      background: rgba(255,250,240,.76);
+      box-shadow: 0 8px 20px rgba(111,67,38,.08);
+      color: var(--coffee);
+      font: 800 12px/1 ui-sans-serif, system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      max-width: 780px;
+      font-size: clamp(52px, 9vw, 116px);
+      line-height: .86;
+      letter-spacing: -.075em;
+      text-wrap: balance;
+    }
+
+    h1 .warm { color: var(--terracotta); }
+    h1 .blue { color: var(--tile-blue); }
+
+    .lead {
+      margin: 0;
+      max-width: 620px;
+      color: rgba(36,23,17,.78);
+      font: 500 clamp(18px, 2.4vw, 25px)/1.45 ui-sans-serif, system-ui, sans-serif;
+      text-wrap: pretty;
+    }
+
+    .moments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .chip {
+      padding: 12px 15px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(36,23,17,.10);
+      box-shadow: var(--soft-shadow);
+      font-weight: 800;
+      color: rgba(36,23,17,.82);
+    }
+
+    .photo-wrap {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .photo-card {
+      position: relative;
+      padding: clamp(10px, 1.7vw, 18px);
+      background: #fffaf0;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      transform: rotate(1.4deg);
+      border: 1px solid rgba(36,23,17,.08);
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: calc(var(--radius-xl) + 18px);
+      background: linear-gradient(135deg, var(--marigold), var(--terracotta), var(--tile-blue), var(--olive));
+      z-index: -1;
+      opacity: .45;
+      filter: blur(10px);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/11.5;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.5);
+    }
+
+    .caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 6px 2px;
+      color: rgba(36,23,17,.72);
+      font: 800 14px/1.35 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .float-note {
+      position: absolute;
+      left: -34px;
+      bottom: 52px;
+      width: 190px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,250,240,.92);
+      border: 1px solid rgba(36,23,17,.1);
+      box-shadow: var(--soft-shadow);
+      transform: rotate(-5deg);
+      font: 800 16px/1.25 ui-sans-serif, system-ui, sans-serif;
+      color: var(--coffee);
+    }
+
+    .float-note strong {
+      display: block;
+      font-size: 42px;
+      line-height: .9;
+      color: var(--terracotta);
+      font-family: ui-serif, Georgia, serif;
+      letter-spacing: -.08em;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 240px;
+      padding: clamp(22px, 3vw, 34px);
+      border-radius: var(--radius-lg);
+      background: rgba(255,250,240,.82);
+      border: 1px solid rgba(36,23,17,.10);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card:nth-child(2) { background: rgba(217,238,247,.78); }
+    .card:nth-child(3) { background: rgba(255,246,223,.9); }
+
+    .card .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(36,23,17,.08);
+      font-size: 27px;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: .95;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font: 900 24px/1.05 ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: -.03em;
+    }
+
+    .card p,
+    .closing p {
+      margin: 0;
+      color: rgba(36,23,17,.74);
+      font: 500 17px/1.55 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .closing {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 34px;
+      align-items: stretch;
+      margin-bottom: 42px;
+    }
+
+    .tile-panel {
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      color: #fffaf0;
+      background:
+        linear-gradient(135deg, rgba(38,95,157,.92), rgba(38,95,157,.72)),
+        repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(255,255,255,.12) 18px, rgba(255,255,255,.12) 20px);
+      box-shadow: var(--shadow);
+    }
+
+    .tile-panel p { color: rgba(255,250,240,.86); }
+    .tile-panel .big { font-size: clamp(54px, 10vw, 140px); line-height: .82; letter-spacing: -.09em; margin: 0 0 14px; }
+
+    .letter {
+      border-radius: var(--radius-xl);
+      background: rgba(255,250,240,.9);
+      padding: clamp(28px, 4vw, 48px);
+      border: 1px solid rgba(36,23,17,.10);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .signature {
+      margin-top: 26px;
+      font: 900 18px/1 ui-sans-serif, system-ui, sans-serif;
+      color: var(--terracotta);
+    }
+
+    footer {
+      padding: 26px 0 44px;
+      color: rgba(36,23,17,.55);
+      font: 700 13px/1.4 ui-sans-serif, system-ui, sans-serif;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .closing { grid-template-columns: 1fr; min-height: unset; }
+      .hero { padding-top: 24px; }
+      .photo-wrap { order: -1; }
+      .photo-card { transform: none; }
+      .float-note { left: 12px; bottom: -16px; transform: rotate(-2deg); }
+      .story-grid { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; gap: 16px; }
+    }
+
+    @media (max-width: 560px) {
+      .page { width: min(100% - 22px, 1180px); }
+      .nav a { display: none; }
+      .photo-card img { aspect-ratio: 4/3; }
+      .caption { flex-direction: column; }
+      .float-note { position: static; width: auto; margin: 12px 6px 0; }
+      section { padding: 48px 0; }
+      h1 { font-size: clamp(45px, 16vw, 70px); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .photo-card, .chip, .card, .letter, .tile-panel { transition: transform .28s ease, box-shadow .28s ease; }
+      .photo-card:hover { transform: rotate(0deg) translateY(-4px); }
+      .chip:hover, .card:hover { transform: translateY(-3px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Page navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Coffee & Pizza</div>
+      <a href="#story">A sunny little memory</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">For Cristina · café afternoon</div>
+        <h1>A nice time with <span class="warm">Cristina</span>, coffee, and <span class="blue">pizza</span>.</h1>
+        <p class="lead">A tiny page for one of those simple, good moments: sitting together in a bright café, sharing food, coffee, conversation, and the kind of easy company that makes the day better.</p>
+        <div class="moments" aria-label="Highlights">
+          <span class="chip">☕ warm coffee</span>
+          <span class="chip">🍕 pizza on the table</span>
+          <span class="chip">🌿 sunshine outside</span>
+          <span class="chip">💛 good company</span>
+        </div>
+      </div>
+
+      <div class="photo-wrap" aria-label="Photo from the café">
+        <figure class="photo-card">
+          <img src="assets/cafe-with-cristina.jpg" alt="Cristina and a friend enjoying coffee and pizza at a sunny café table." />
+          <figcaption class="caption">
+            <span>That café-table feeling.</span>
+            <span>Coffee · pizza · Cristina</span>
+          </figcaption>
+        </figure>
+        <aside class="float-note" aria-label="Memory note"><strong>nice</strong> time, no big speech needed.</aside>
+      </div>
+    </header>
+
+    <section id="story" aria-labelledby="story-title">
+      <h2 id="story-title">The best moments are often this simple.</h2>
+      <div class="story-grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">☕</div>
+          <h3>Coffee first</h3>
+          <p>A cup on the table, a pause in the day, and space to talk without rushing anywhere.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🍕</div>
+          <h3>Pizza shared</h3>
+          <p>Good food does what it always does: turns an ordinary table into a little celebration.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌞</div>
+          <h3>Sunny company</h3>
+          <p>The terrace, the light, the colorful tiles, and Cristina there — a memory worth keeping.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="Closing message">
+      <div class="tile-panel">
+        <p class="big">grazie</p>
+        <p>For the coffee, the pizza, and the easy happiness of spending time together.</p>
+      </div>
+      <div class="letter">
+        <h2>A small page for a warm afternoon.</h2>
+        <p>Not every memory needs to be dramatic. Some are perfect because they are relaxed, sunny, and real — the kind of moment you want to smile at later.</p>
+        <p style="margin-top: 18px;">Here’s to Cristina, good conversations, and another coffee-and-pizza day soon.</p>
+        <div class="signature">— made with coffee, pizza, and appreciation</div>
+      </div>
+    </section>
+  </main>
+  <footer>Built as a tiny memory page · coffee & pizza with Cristina</footer>
+</body>
+</html>
